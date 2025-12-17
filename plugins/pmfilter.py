@@ -1766,16 +1766,10 @@ async def auto_filter(client, msg, spoll=False):
                 if deleted:
                     del_msg = script.DELETED_NOTIFY_TXT.format(orig_msg.from_user.mention)
                     await client.send_message(
-                        chat_id=orig_msg.from_user.id,
+                        chat_id=orig_msg.chat.id,
                         text=del_msg,
                         parse_mode=enums.ParseMode.HTML
                     )
-                    if orig_msg.chat.id != orig_msg.from_user.id:
-                        await client.send_message(
-                            chat_id=orig_msg.chat.id,
-                            text=del_msg,
-                            parse_mode=enums.ParseMode.HTML
-                        )
             except Exception as e:
                 logger.error(f"Error sending deletion notification: {e}")
                 pass
